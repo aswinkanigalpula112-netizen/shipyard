@@ -1,27 +1,37 @@
 # ShipYard
 
-A small TypeScript and Next.js product catalog for considered outdoor gear. The home page maps typed product data into reusable cards; each product has a statically generated detail route.
+A responsive outdoor gear catalog built with Next.js and TypeScript.
+
+**Live site:** https://aswinkanigalpula112-netizen.github.io/shipyard/
+
+## Lighthouse
+
+**Mobile Performance: 100/100** on the production static export, audited at the `/shipyard/` route. The run reported LCP **0.9 s** and CLS **0.00**. Lighthouse listed no Opportunities with estimated savings; its top Insights item was render-blocking requests (estimated savings **70 ms**). The catalog uses CSS-rendered product art and the system font stack, so there were no content images or custom fonts to optimize.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Select a product card to open its detail page. Unknown product ids show the catalog's not-found page.
+Open http://localhost:3000. Click a product card to open its detail page. Unknown product ids show the not-found page.
 
-## Build
+## Build and deploy
 
 ```bash
 npm run build
-npm start
 ```
+
+The production build writes the static site to `out/`. GitHub Actions publishes that folder to GitHub Pages. Production uses the `/shipyard` base path; the development server uses the root path.
 
 ## Project structure
 
 - `app/data/products.ts` — typed catalog and `getProduct` lookup.
 - `app/components/ProductCard.tsx` — reusable linked product card.
 - `app/page.tsx` — responsive collection grid.
-- `app/products/[id]/page.tsx` — dynamic product detail route and static params.
-- `app/not-found.tsx` — friendly missing-product page.
+- `app/products/[id]/page.tsx` — statically generated product detail pages.
+- `app/loading.tsx` — route loading placeholder.
+- `app/error.tsx` — friendly error boundary with retry.
+- `app/not-found.tsx` — missing-product page.
+- `.github/workflows/deploy.yml` — GitHub Pages build and deployment.
