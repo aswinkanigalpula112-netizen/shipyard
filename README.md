@@ -6,7 +6,7 @@ A responsive outdoor gear catalog built with Next.js and TypeScript.
 
 ## Lighthouse
 
-**Mobile Performance: 100/100** on the production static export, audited at the `/shipyard/` route. The run reported LCP **0.9 s** and CLS **0.00**. Lighthouse listed no Opportunities with estimated savings; its top Insights item was render-blocking requests (estimated savings **70 ms**). The catalog uses CSS-rendered product art and the system font stack, so there were no content images or custom fonts to optimize.
+**Mobile Performance: 100/100** on the production static export, audited at the `/shipyard/` route. The run reported LCP **1.1 s** and CLS **0.00**. Lighthouse listed no Opportunities with estimated savings; its top Insights item was render-blocking requests (estimated savings **70 ms**). The catalog uses CSS-rendered product art and the system font stack, so there were no content images or custom fonts to optimize.
 
 ## Run locally
 
