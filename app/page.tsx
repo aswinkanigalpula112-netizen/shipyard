@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import ProductCard from "./components/ProductCard";
 import { products } from "./data/products";
+
+export const metadata: Metadata = {
+  title: "Field Collection",
+  description: "Purposeful outdoor gear from the ShipYard Field Collection. Explore equipment for time spent outside.",
+};
 
 export default function Home() {
   return (

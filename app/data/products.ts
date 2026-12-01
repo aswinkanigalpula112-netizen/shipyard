@@ -5,7 +5,8 @@ export type Product = {
   price: number;
   description: string;
   color: string;
-  mark: string;
+  image: string;
+  imageAlt: string;
 };
 
 export const products: Product[] = [
@@ -16,7 +17,8 @@ export const products: Product[] = [
     price: 129,
     description: "A light, quick-drying shell built for long days on open water.",
     color: "#d9e9e5",
-    mark: "WR",
+    image: "/products/wave-runner.webp",
+    imageAlt: "A kayaker paddling a black kayak across a blue ocean.",
   },
   {
     id: "trail-pack",
@@ -25,7 +27,8 @@ export const products: Product[] = [
     price: 84,
     description: "A balanced 24-litre pack with room for the miles ahead.",
     color: "#e6dfcc",
-    mark: "TP",
+    image: "/products/trail-pack.webp",
+    imageAlt: "A green hiking backpack resting on a rock beside the water.",
   },
   {
     id: "summit-bottle",
@@ -34,7 +37,8 @@ export const products: Product[] = [
     price: 32,
     description: "Double-wall steel keeps your drink cold from first light to last.",
     color: "#dfe4d2",
-    mark: "SB",
+    image: "/products/summit-bottle.webp",
+    imageAlt: "An orange insulated bottle standing on grass outdoors.",
   },
   {
     id: "camp-lantern",
@@ -43,7 +47,8 @@ export const products: Product[] = [
     price: 58,
     description: "Warm, dimmable light in a compact lantern made for camp evenings.",
     color: "#e9d9c8",
-    mark: "CL",
+    image: "/products/camp-lantern.webp",
+    imageAlt: "A vintage camping lantern glowing beside a tent at night.",
   },
   {
     id: "field-jacket",
@@ -52,7 +57,8 @@ export const products: Product[] = [
     price: 148,
     description: "Weather-ready outerwear with a quiet, easy-moving fit.",
     color: "#d8dfdf",
-    mark: "FJ",
+    image: "/products/field-jacket.webp",
+    imageAlt: "A hiker in an orange jacket carrying a pack on a forest trail.",
   },
   {
     id: "ridge-mug",
@@ -61,7 +67,8 @@ export const products: Product[] = [
     price: 24,
     description: "A sturdy enamel mug for slow mornings and trailhead coffee.",
     color: "#eadfc8",
-    mark: "RM",
+    image: "/products/ridge-mug.webp",
+    imageAlt: "A hand holding an enamel mug of coffee against a mountain forest.",
   },
 ];
 

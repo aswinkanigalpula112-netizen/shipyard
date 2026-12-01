@@ -24,4 +24,7 @@ npm start
 - `app/components/ProductCard.tsx` — reusable linked product card.
 - `app/page.tsx` — responsive collection grid.
 - `app/products/[id]/page.tsx` — dynamic product detail route and static params.
+- `public/products/` — locally stored WebP product photos.
 - `app/not-found.tsx` — friendly missing-product page.
+
+Image sources and photo credits are listed in [IMAGE_SOURCES.md](IMAGE_SOURCES.md).

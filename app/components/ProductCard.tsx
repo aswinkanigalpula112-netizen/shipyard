@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../data/products";
 
@@ -7,11 +8,15 @@ export default function ProductCard({ product }: { product: Product }) {
       <div
         className="product-card-art"
         style={{ backgroundColor: product.color }}
-        aria-hidden="true"
       >
-        <span className="product-mark">{product.mark}</span>
-        <span className="art-orbit" />
-        <span className="art-caption">FIELD NOTES · 0{product.id.length % 6 + 1}</span>
+        <Image
+          className="product-photo"
+          src={product.image}
+          alt={product.imageAlt}
+          fill
+          sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 28vw"
+        />
+        <span className="art-caption">FIELD COLLECTION · 2026</span>
       </div>
       <div className="product-card-copy">
         <div className="product-card-meta">

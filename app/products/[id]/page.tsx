@@ -1,6 +1,26 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
+import DeferredProductDetails from "./DeferredProductDetails";
+
+export async function generateMetadata({ params }: PageProps<"/products/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Product not found",
+      description: "This product is not part of the ShipYard field collection.",
+    };
+  }
+
+  return {
+    title: product.name,
+    description: product.description,
+  };
+}
 
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
@@ -22,10 +42,16 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
       <article className="detail-page">
         <Link className="back-link" href="/">← &nbsp; BACK TO THE COLLECTION</Link>
         <div className="detail-layout">
-          <div className="detail-art" style={{ backgroundColor: product.color }} aria-label={`${product.name} product artwork`} role="img">
+          <div className="detail-art" style={{ backgroundColor: product.color }}>
+            <Image
+              className="detail-photo"
+              src={product.image}
+              alt={product.imageAlt}
+              fill
+              sizes="(max-width: 700px) 100vw, 55vw"
+              preload
+            />
             <span className="detail-art-index">SHIPYARD OBJECT&nbsp; / &nbsp;0{products.indexOf(product) + 1}</span>
-            <span className="detail-mark">{product.mark}</span>
-            <span className="art-orbit" />
             <span className="detail-art-caption">BUILT FOR THE LONG WAY AROUND.</span>
           </div>
           <div className="detail-copy">
@@ -34,11 +60,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
             <p className="detail-price">${product.price}.00 <span>USD</span></p>
             <div className="detail-rule" />
             <p className="detail-description">{product.description}</p>
-            <p className="detail-note">Thoughtfully made with durable materials and considered details, so you can focus on the miles and moments ahead.</p>
-            <div className="detail-rule" />
-            <p className="detail-spec"><span>COLLECTION</span><span>FIELD / 2026</span></p>
-            <p className="detail-spec"><span>DESIGNED FOR</span><span>THE LONG WAY AROUND</span></p>
-            <Link className="return-button" href="/">DISCOVER THE COLLECTION <span aria-hidden="true">↗</span></Link>
+            <DeferredProductDetails />
           </div>
         </div>
       </article>
